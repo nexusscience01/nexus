@@ -558,3 +558,17 @@ body.locked .fab,body.locked .cartbar{display:none}
   .hero__vials .hv--photo.hv--3{width:96px;left:55%;top:52%}
   .hero__vials .hv--photo.hv--4{width:84px;left:8%;top:58%}
 }
+
+/* ---------- Payment method + bacteriostatic water reminder ---------- */
+.pay{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
+.pay__opt{position:relative;cursor:pointer}
+.pay__opt input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.pay__opt span{display:flex;align-items:center;justify-content:center;height:48px;border-radius:14px;border:1px solid var(--line);background:#fff;
+  color:var(--navy);font-weight:500;font-size:.92rem;transition:border-color .2s,box-shadow .2s,background .2s}
+.pay__opt input:checked + span{border-color:var(--lilac-2);background:#f6f1fd;box-shadow:0 0 0 3px rgba(184,159,230,.22)}
+.pay__opt input:focus-visible + span{box-shadow:0 0 0 3px rgba(184,159,230,.45)}
+.pay.invalid .pay__opt span{border-color:#e0849d}
+.gate--notice{z-index:110;background:rgba(11,33,79,.38)}
+.gate--notice .gate__card h3{font-size:1.35rem}
+.gate--notice .gate__card p{color:var(--ink)}
+@media (max-width:560px){ .gate--notice .gate__actions{flex-direction:column} .gate--notice .gate__actions .btn{width:100%} }
