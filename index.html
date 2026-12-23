@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdfbfc">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.zippopotam.us; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Nexus Peptides — Research Peptides</title>
+<meta name="description" content="Nexus Peptides — a curated collection of research-grade peptides for laboratory research. Prices in USD.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Nexus Peptides">
+<meta property="og:description" content="A curated collection of research peptides for laboratory research.">
+<meta property="og:image" content="assets/img/logo-nexus.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#catalog">Skip to catalog</a>
+
+<!-- Announcement bar -->
+<div class="announce" aria-label="Announcements">
+  <div class="announce__track" id="announceTrack"></div>
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <div class="header__pill">
+    <a href="#top" class="header__logo" aria-label="Nexus Peptides home">
+      <img src="assets/img/logo-nexus.png" alt="Nexus Peptides" width="632" height="174">
+    </a>
+    <nav class="header__nav" id="nav" aria-label="Main">
+      <a href="#catalog">Research Compounds</a>
+      <a href="#featured">Featured</a>
+      <a href="#quality">Quality</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header__actions">
+      <button class="icon-btn" id="searchOpen" aria-label="Search compounds">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <button class="icon-btn" id="cartOpen" aria-label="Open order cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge" id="cartCount" hidden>0</span>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow">The Nexus Collection</p>
+      <h1 id="heroTitle">Delicate science, <em>precisely made.</em></h1>
+      <p class="hero__text" id="heroText"></p>
+      <div class="hero__cta">
+        <a class="btn btn--dark" href="#catalog">Browse the library <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#contact">Talk to our team</a>
+      </div>
+      <ul class="hero__facts">
+        <li><strong id="factCount">—</strong><span>research compounds</span></li>
+        <li><strong>USD</strong><span>transparent pricing</span></li>
+        <li><strong>1:1</strong><span>personal support</span></li>
+      </ul>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <div class="blob blob--a"></div>
+      <div class="blob blob--b"></div>
+      <div class="hero__vials" id="heroVials"></div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="cats" aria-label="Categories">
+    <div class="cats__row" id="catTiles"></div>
+  </section>
+
+  <!-- Featured -->
+  <section class="section" id="featured">
+    <div class="section__head">
+      <p class="eyebrow">Featured</p>
+      <h2>Lab <em>favorites</em></h2>
+    </div>
+    <div class="grid grid--featured" id="featuredGrid"></div>
+  </section>
+
+  <!-- Catalog -->
+  <section class="section section--tint" id="catalog">
+    <div class="section__head">
+      <p class="eyebrow">Research Compounds</p>
+      <h2>The <em>library</em></h2>
+      <p class="section__sub">All prices in USD. Every product is sold strictly for laboratory research use.</p>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="search" id="searchInput" placeholder="Search compounds…" autocomplete="off" aria-label="Search compounds">
+      </label>
+      <div class="toolbar__right">
+        <label class="switch">
+          <input type="checkbox" id="onlyAvailable">
+          <span class="switch__ui" aria-hidden="true"></span>
+          <span>Available only</span>
+        </label>
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="az">Name A–Z</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="catChips" role="tablist" aria-label="Filter by category"></div>
+
+    <div class="grid" id="catalogGrid" aria-live="polite"></div>
+    <p class="empty" id="emptyState" hidden>No compounds match your search. <button class="link" id="clearFilters">Clear filters</button></p>
+  </section>
+
+  <!-- Quality -->
+  <section class="section" id="quality">
+    <div class="section__head">
+      <p class="eyebrow">Our standard</p>
+      <h2>Care in <em>every detail</em></h2>
+    </div>
+    <div class="values">
+      <article class="value">
+        <div class="value__icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></svg></div>
+        <h3>Research focused</h3>
+        <p>A curated catalog of peptides and lab essentials selected for laboratory and research professionals.</p>
+      </article>
+      <article class="value">
+        <div class="value__icon"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M4 11h16M8 15h3"/></svg></div>
+        <h3>Transparent pricing</h3>
+        <p>Every compound and size is listed with its USD price and current availability — no hidden steps.</p>
+      </article>
+      <article class="value">
+        <div class="value__icon"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></div>
+        <h3>Personal support</h3>
+        <p>Order requests are confirmed one-to-one by our team, including availability and lot documentation questions.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--tint" id="faq">
+    <div class="section__head">
+      <p class="eyebrow">FAQ</p>
+      <h2>Good <em>questions</em></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>How do I place an order?</summary>
+        <p>Add compounds to your cart, fill in your details and send the order request. It opens WhatsApp with your list ready to send, and our team confirms availability, totals and next steps with you directly.</p>
+      </details>
+      <details>
+        <summary>Are these products for human use?</summary>
+        <p>No. All products are sold strictly for laboratory research use by qualified professionals. They are not intended for human or veterinary use, and are not intended to diagnose, treat, cure or prevent any disease.</p>
+      </details>
+      <details>
+        <summary>What does “Coming soon” mean?</summary>
+        <p>The compound is part of our collection but is not available to order yet. Contact us and we will let you know when it is back.</p>
+      </details>
+      <details>
+        <summary>Can I request lot documentation?</summary>
+        <p>Yes — ask our team about the documentation available for any compound. Where a Certificate of Analysis is published, you will find a link on the product.</p>
+      </details>
+      <details>
+        <summary>Which currency are prices in?</summary>
+        <p>All prices on this website are in US dollars (USD).</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="contact__card">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>We'd love to <em>hear from you</em></h2>
+        <p>For compound information, availability or a custom order request, reach our team directly.</p>
+      </div>
+      <div class="contact__links" id="contactLinks"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <img src="assets/img/logo-nexus-white.png" alt="Nexus Peptides" width="632" height="174">
+      <p>Peptide information &amp; resources.</p>
+    </div>
+    <div class="footer__cols">
+      <div>
+        <h4>Library</h4>
+        <a href="#catalog">Research compounds</a>
+        <a href="#featured">Featured</a>
+        <a href="#quality">Quality</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <span class="footer__phone" id="footerPhone"></span>
+      </div>
+    </div>
+  </div>
+  <div class="disclaimer">
+    <h4>Research use only</h4>
+    <div>
+      <p>Statements made regarding our products have <strong>not been evaluated by the U.S. Food and Drug Administration</strong>. These products are <strong>not intended to diagnose, treat, cure, or prevent any disease</strong>. All products are sold strictly for laboratory research use by qualified professionals and are <strong>not for human, veterinary, or food use in any form</strong>.</p>
+      <p>Information presented on this website is provided for research and educational purposes only and is not a substitute for advice from a qualified professional.</p>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© <span id="year"></span> Nexus Peptides. All rights reserved.</span>
+    <span id="updatedAt"></span>
+  </div>
+</footer>
+
+<!-- Product modal -->
+<div class="modal" id="productModal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="pmName">
+    <button class="icon-btn modal__x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="pm__media" id="pmMedia"></div>
+    <div class="pm__body">
+      <p class="eyebrow" id="pmCat"></p>
+      <h3 id="pmName"></h3>
+      <p class="pm__desc" id="pmDesc"></p>
+      <div class="sizes" id="pmSizes"></div>
+      <div class="pm__price" id="pmPrice"></div>
+      <div class="pm__actions">
+        <div class="qty" id="pmQty">
+          <button type="button" data-q="-1" aria-label="Decrease quantity">−</button>
+          <span id="pmQtyVal">1</span>
+          <button type="button" data-q="1" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="btn btn--dark btn--grow" id="pmAdd">Add to cart</button>
+      </div>
+      <a class="pm__coa" id="pmCoa" target="_blank" rel="noopener" hidden>View Certificate of Analysis ↗</a>
+      <p class="pm__ruo">For laboratory research use only. Not for human or veterinary use.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<div class="drawer" id="cartDrawer" hidden>
+  <div class="drawer__backdrop" data-close></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="drawer__head">
+      <h3 id="cartTitle">Your order request</h3>
+      <button class="icon-btn" data-close aria-label="Close cart"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer__items" id="cartItems"></div>
+    <div class="drawer__foot" id="cartFoot">
+      <div class="drawer__total"><span>Subtotal</span><strong id="cartTotal">$0.00</strong></div>
+      <form id="orderForm" novalidate autocomplete="on">
+        <p class="form-step">Shipping details</p>
+        <div class="field">
+          <label for="fName">Full name *</label>
+          <input id="fName" name="name" required autocomplete="name" maxlength="80" spellcheck="false" placeholder="Jane Smith">
+          <small class="field__msg" id="fNameMsg"></small>
+        </div>
+        <div class="field">
+          <label for="fPhone">Phone number *</label>
+          <input id="fPhone" name="tel" type="tel" required autocomplete="tel-national" inputmode="tel" maxlength="16" placeholder="(214) 555-0123">
+          <small class="field__msg" id="fPhoneMsg"></small>
+        </div>
+        <div class="field field--zip">
+          <label for="fZip">ZIP code *</label>
+          <div class="zip">
+            <input id="fZip" name="postal" required autocomplete="postal-code" inputmode="numeric" maxlength="10" placeholder="75201" aria-describedby="zipStatus">
+            <span class="zip__icon" id="zipIcon" aria-hidden="true"></span>
+          </div>
+          <small class="field__msg" id="zipStatus" role="status" aria-live="polite">Enter your 5-digit US ZIP code to unlock the address fields.</small>
+        </div>
+        <fieldset class="addr" id="addrGroup" disabled>
+          <div class="field-row">
+            <div class="field">
+              <label for="fCity">City *</label>
+              <input id="fCity" name="city" required autocomplete="address-level2" maxlength="50" list="cityList">
+              <datalist id="cityList"></datalist>
+            </div>
+            <div class="field field--state">
+              <label for="fState">State *</label>
+              <input id="fState" name="state" required autocomplete="address-level1" maxlength="2" readonly>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fStreet">Street address *</label>
+            <input id="fStreet" name="street" required autocomplete="address-line1" maxlength="100" placeholder="1234 Main St">
+            <small class="field__msg" id="fStreetMsg"></small>
+          </div>
+          <div class="field">
+            <label for="fApt">Apt, suite, unit <span class="opt">(optional)</span></label>
+            <input id="fApt" name="apt" autocomplete="address-line2" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="fEmail">Email <span class="opt">(optional)</span></label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" maxlength="120" spellcheck="false">
+            <small class="field__msg" id="fEmailMsg"></small>
+          </div>
+          <label class="check"><input type="checkbox" id="fRuo" required> <span>I confirm I am 21+ and that these products are for laboratory research use only — not for human or veterinary use.</span></label>
+        </fieldset>
+        <p class="form-error" id="formError" role="alert"></p>
+        <p class="form-step">Send your order request via</p>
+        <div class="send" id="sendButtons">
+          <button type="button" class="send__btn send__btn--wa" data-channel="whatsapp" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.09.89.9-3-.2-.31a8.2 8.2 0 1 1 6.87 3.75z"/></svg>
+            <span>WhatsApp</span>
+          </button>
+          <button type="button" class="send__btn send__btn--sms" data-channel="sms" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span>Text message</span>
+          </button>
+          <button type="button" class="send__btn send__btn--tg" data-channel="telegram" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.43 4.1 2.97 11.22c-1.26.5-1.25 1.2-.23 1.52l4.74 1.48 1.83 5.6c.22.62.11.86.77.86.5 0 .73-.23 1.01-.5l2.44-2.37 5.07 3.75c.93.51 1.6.25 1.84-.87l3.33-15.68c.34-1.36-.52-1.98-1.4-1.58z"/></svg>
+            <span>Telegram</span>
+          </button>
+        </div>
+        <div class="send-status" id="sendStatus" role="status" aria-live="polite" hidden></div>
+        <p class="drawer__note">Text message opens your phone's Messages app. Telegram copies your order so you can paste it in our chat. Our team confirms availability and totals before anything is final.</p>
+      </form>
+    </div>
+  </aside>
+</div>
+
+<!-- Research-use gate -->
+<div class="gate" id="gate" hidden>
+  <div class="gate__card" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <img src="assets/img/logo-nexus.png" alt="Nexus Peptides" width="632" height="174">
+    <h3 id="gateTitle">For research professionals</h3>
+    <p>This website offers compounds sold <strong>strictly for laboratory research use</strong>. They are not for human or veterinary use. By entering, you confirm you are 21 or older and agree to these terms.</p>
+    <div class="gate__actions">
+      <button class="btn btn--dark" id="gateYes">I agree — enter</button>
+      <a class="btn btn--ghost" href="https://www.google.com">Leave</a>
+    </div>
+  </div>
+</div>
+
+<!-- Floating contact buttons -->
+<nav class="fab" id="fab" aria-label="Contact us">
+  <a class="fab__btn fab__btn--sms" id="fabSms" hidden aria-label="Send us a text message">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="11" r="1.2" fill="currentColor"/><circle cx="12" cy="11" r="1.2" fill="currentColor"/><circle cx="15.5" cy="11" r="1.2" fill="currentColor"/></svg>
+    <span class="fab__tip">Text message</span>
+  </a>
+  <a class="fab__btn fab__btn--wa" id="fabWa" hidden target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.09.89.9-3-.2-.31a8.2 8.2 0 1 1 6.87 3.75zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.42l-.75-1.8c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.7 2.7 0 0 0-.85 2.02 4.7 4.7 0 0 0 .99 2.5 10.8 10.8 0 0 0 4.14 3.66c1.54.66 2.14.72 2.91.6.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.14-1.17-.06-.1-.22-.17-.47-.29z"/></svg>
+    <span class="fab__tip">WhatsApp</span>
+  </a>
+  <a class="fab__btn fab__btn--tg" id="fabTg" hidden target="_blank" rel="noopener" aria-label="Message us on Telegram">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.43 4.1 2.97 11.22c-1.26.5-1.25 1.2-.23 1.52l4.74 1.48 1.83 5.6c.22.62.11.86.77.86.5 0 .73-.23 1.01-.5l2.44-2.37 5.07 3.75c.93.51 1.6.25 1.84-.87l3.33-15.68c.34-1.36-.52-1.98-1.4-1.58zM8.3 13.95l9.9-6.25c.49-.3.95-.14.58.19l-8.48 7.65-.33 3.52z"/></svg>
+    <span class="fab__tip">Telegram</span>
+  </a>
+</nav>
+
+<!-- Mobile cart bar -->
+<button type="button" class="cartbar" id="cartBar" hidden>
+  <span class="cartbar__count" id="cartBarCount">0</span>
+  <span class="cartbar__label">View order request</span>
+  <strong id="cartBarTotal">$0.00</strong>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/catalogo.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

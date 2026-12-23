@@ -1,0 +1,9 @@
+~$*
+__pycache__/
+*.pyc
+relatorio_atualizacao.txt
+.DS_Store
+Thumbs.db
+# fotos originais (pesadas) ficam só no seu PC; o site usa assets/img/produtos/
+imagens_produtos/*
+!imagens_produtos/LEIA-ME.txt
