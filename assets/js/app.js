@@ -5,6 +5,10 @@
 (function () {
   "use strict";
 
+  // Never run inside another site's frame (protects against click-hijacking pages).
+  try { if (window.top !== window.self) { document.documentElement.style.display = "none"; window.top.location = window.self.location.href; return; } }
+  catch (x) { document.documentElement.style.display = "none"; return; }
+
   var CFG = window.NEXUS_CONFIG || {};
   var PRODUCTS = Array.isArray(window.NEXUS_PRODUCTS) ? window.NEXUS_PRODUCTS : [];
   var BY_ID = {};
@@ -299,18 +303,29 @@
     var add = $("#pmAdd"); add.disabled = v.status !== "available";
     add.textContent = v.status === "available" ? "Add to cart — " + fmt(v.price * modalState.qty) : STATUS_LABEL[v.status];
     var coa = $("#pmCoa");
-    if (v.coa) { coa.href = v.coa; coa.hidden = false; } else { coa.hidden = true; coa.removeAttribute("href"); }
+    if (v.coa && (/^https?:\/\/[^\s"'<>]+$/i.test(v.coa) || /^certificados\/[A-Za-z0-9._%~\-]+$/.test(v.coa))) { coa.href = v.coa; coa.hidden = false; } else { coa.hidden = true; coa.removeAttribute("href"); }
   }
   function openModal(id) {
     modalState = { id: id, qty: 1 }; renderModal(); openLayer($("#productModal"));
   }
 
   /* ---------- cart ---------- */
-  var cart = (store.get("nexus_cart", []) || []).filter(function (it) {
-    var p = BY_ID[it.id]; if (!p) return false;
-    var v = p.variants.filter(function (x) { return x.size === it.size; })[0];
-    return v && v.status === "available" && it.qty > 0;
-  });
+  // The saved cart is re-checked on every visit: only known products and sizes,
+  // with a whole-number quantity from 1 to 99. Anything else is thrown away.
+  var cart = (function () {
+    var saved = store.get("nexus_cart", []), out = [];
+    if (!Array.isArray(saved)) return out;
+    saved.slice(0, 200).forEach(function (it) {
+      if (!it || typeof it.id !== "string" || typeof it.size !== "string" || typeof it.qty !== "number") return;
+      if (!Object.prototype.hasOwnProperty.call(BY_ID, it.id)) return;
+      var v = BY_ID[it.id].variants.filter(function (x) { return x.size === it.size; })[0];
+      var qty = Math.floor(it.qty);
+      if (!v || v.status !== "available" || !(qty >= 1)) return;
+      if (out.some(function (x) { return x.id === it.id && x.size === v.size; })) return;
+      out.push({ id: it.id, size: v.size, qty: Math.min(99, qty) });
+    });
+    return out;
+  })();
   function findVariant(it) {
     var p = BY_ID[it.id]; return p ? p.variants.filter(function (x) { return x.size === it.size; })[0] : null;
   }
@@ -507,10 +522,13 @@
   }
 
   function readForm() {
+    // every value goes through the character filter again here, so a value
+    // that never passed through typing (script, extension) is cleaned too
+    function val(k) { return clean(k, F[k].value).trim(); }
     return {
-      name: F.name.value.trim(), phone: phoneDigits(F.phone.value), zip: F.zip.value.trim(),
-      city: F.city.value.trim(), state: F.state.value.trim().toUpperCase(),
-      street: F.street.value.trim(), apt: F.apt.value.trim(), email: F.email.value.trim()
+      name: val("name"), phone: phoneDigits(clean("phone", F.phone.value)), zip: val("zip"),
+      city: val("city"), state: val("state").toUpperCase(),
+      street: val("street"), apt: val("apt"), email: val("email")
     };
   }
   function validateAll(show) {
@@ -536,6 +554,43 @@
     $$("#sendButtons .send__btn").forEach(function (b) { b.disabled = !ready; });
   }
 
+  /* ---------- payment method + bacteriostatic water reminder ---------- */
+  function paymentChoice() {
+    var r = document.querySelector('#payGroup input[name="payment"]:checked');
+    return r && (r.value === "Zelle" || r.value === "Venmo") ? r.value : "";
+  }
+  function isWater(p) { return !!p && /bacteriostatic/i.test(p.id + " " + p.name); }
+  function cartHasWater() { return cart.some(function (it) { return isWater(BY_ID[it.id]); }); }
+  // first Bacteriostatic Water size that can be added right now (null when none is in stock)
+  function waterOffer() {
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      if (!isWater(PRODUCTS[i])) continue;
+      for (var j = 0; j < PRODUCTS[i].variants.length; j++) {
+        if (PRODUCTS[i].variants[j].status === "available") return { p: PRODUCTS[i], v: PRODUCTS[i].variants[j], idx: j };
+      }
+    }
+    return null;
+  }
+  // one Bacteriostatic Water per vial already in the cart (change the ratio here if needed)
+  var WATER_PER_VIAL = 1;
+  function waterQtyNeeded() {
+    var vials = cart.reduce(function (s, it) { return s + (isWater(BY_ID[it.id]) ? 0 : it.qty); }, 0);
+    return Math.max(1, Math.min(99, Math.ceil(vials * WATER_PER_VIAL)));
+  }
+  var pendingChannel = null, waterFocus = null;
+  function openWaterNotice(channel) {
+    pendingChannel = channel; waterFocus = document.activeElement;
+    var offer = waterOffer(), add = $("#waterAdd");
+    add.hidden = !offer;
+    if (offer) { var n = waterQtyNeeded(); add.textContent = "Add " + n + " × Bacteriostatic Water — " + fmt(offer.v.price * n); }
+    $("#waterNotice").hidden = false;
+    (offer ? add : $("#waterSkip")).focus({ preventScroll: true });
+  }
+  function closeWaterNotice() {
+    $("#waterNotice").hidden = true; pendingChannel = null;
+    if (waterFocus && waterFocus.focus) waterFocus.focus({ preventScroll: true });
+  }
+
   function buildMessage(v) {
     var lines = cart.map(function (it) {
       var p = BY_ID[it.id], vv = findVariant(it);
@@ -544,6 +599,7 @@
     var addr = v.street + (v.apt ? ", " + v.apt : "") + "\n" + v.city + ", " + v.state + " " + v.zip;
     return "Hello Nexus Peptides! I'd like to request a research order:\n\n" + lines.join("\n") +
       "\n\nSubtotal: " + fmt(cartTotal()) + " (USD)" +
+      "\nPayment method: " + paymentChoice() +
       "\n\nName: " + v.name +
       "\nPhone: " + phoneFormat(v.phone) +
       (v.email ? "\nEmail: " + v.email : "") +
@@ -577,7 +633,7 @@
     }
   }
 
-  function sendOrder(channel) {
+  function sendOrder(channel, skipWaterNotice) {
     var err = $("#formError"); err.textContent = ""; $("#sendStatus").hidden = true;
     if (!cart.length) return;
     var res = validateAll(true);
@@ -587,6 +643,14 @@
       return;
     }
     if (!$("#fRuo").checked) { err.textContent = "Please confirm the research-use statement to continue."; $("#fRuo").focus(); return; }
+    if (!paymentChoice()) {
+      err.textContent = "Please choose a payment method: Zelle or Venmo.";
+      $("#payGroup").classList.add("invalid");
+      $('#payGroup input[name="payment"]').focus();
+      return;
+    }
+    // every other product is lyophilized and needs Bacteriostatic Water for reconstitution
+    if (!skipWaterNotice && !cartHasWater()) { openWaterNotice(channel); return; }
     var msg = buildMessage(res.v);
 
     if (channel === "whatsapp" && CFG.whatsapp) {
@@ -643,6 +707,17 @@
       var ch = b.getAttribute("data-channel");
       b.hidden = !channels[ch];
       b.addEventListener("click", function () { sendOrder(ch); });
+    });
+    $$('#payGroup input[name="payment"]').forEach(function (r) {
+      r.addEventListener("change", function () { $("#payGroup").classList.remove("invalid"); $("#formError").textContent = ""; });
+    });
+    $("#waterAdd").addEventListener("click", function () {
+      var offer = waterOffer(); closeWaterNotice();
+      if (offer) { addToCart(offer.p.id, offer.idx, waterQtyNeeded()); $("#cartItems").scrollIntoView({ block: "start" }); }
+    });
+    $("#waterSkip").addEventListener("click", function () {
+      var ch = pendingChannel; closeWaterNotice();
+      if (ch) sendOrder(ch, true);
     });
     if (!CFG.whatsapp && !CFG.sms && !CFG.telegram) $("#formError").textContent = "Ordering is not configured yet. Please contact us by phone.";
     zipReset();
@@ -716,6 +791,7 @@
     });
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
+      if (!$("#waterNotice").hidden) { closeWaterNotice(); return; }
       if (!$("#productModal").hidden) closeLayer($("#productModal"));
       else if (!$("#cartDrawer").hidden) closeLayer($("#cartDrawer"));
     });
