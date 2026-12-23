@@ -314,6 +314,11 @@
           </div>
           <label class="check"><input type="checkbox" id="fRuo" required> <span>I confirm I am 21+ and that these products are for laboratory research use only — not for human or veterinary use.</span></label>
         </fieldset>
+        <p class="form-step">Payment method *</p>
+        <div class="pay" id="payGroup" role="radiogroup" aria-label="Payment method">
+          <label class="pay__opt"><input type="radio" name="payment" value="Zelle"><span>Zelle</span></label>
+          <label class="pay__opt"><input type="radio" name="payment" value="Venmo"><span>Venmo</span></label>
+        </div>
         <p class="form-error" id="formError" role="alert"></p>
         <p class="form-step">Send your order request via</p>
         <div class="send" id="sendButtons">
@@ -331,7 +336,7 @@
           </button>
         </div>
         <div class="send-status" id="sendStatus" role="status" aria-live="polite" hidden></div>
-        <p class="drawer__note">Text message opens your phone's Messages app. Telegram copies your order so you can paste it in our chat. Our team confirms availability and totals before anything is final.</p>
+        <p class="drawer__note">Text message opens your phone's Messages app. Telegram copies your order so you can paste it in our chat. Our team confirms availability and totals, and sends the Zelle or Venmo payment details, before anything is final.</p>
       </form>
     </div>
   </aside>
@@ -346,6 +351,18 @@
     <div class="gate__actions">
       <button class="btn btn--dark" id="gateYes">I agree — enter</button>
       <a class="btn btn--ghost" href="https://www.google.com">Leave</a>
+    </div>
+  </div>
+</div>
+
+<!-- Bacteriostatic water reminder -->
+<div class="gate gate--notice" id="waterNotice" hidden>
+  <div class="gate__card" role="alertdialog" aria-modal="true" aria-labelledby="waterTitle" aria-describedby="waterText">
+    <h3 id="waterTitle">Don't forget the Bacteriostatic Water</h3>
+    <p id="waterText">All NEXUS products are <strong>lyophilized</strong> (freeze-dried) and require <strong>Bacteriostatic Water</strong> for reconstitution. Your order does not include it.</p>
+    <div class="gate__actions">
+      <button type="button" class="btn btn--dark" id="waterAdd">Add Bacteriostatic Water</button>
+      <button type="button" class="btn btn--ghost" id="waterSkip">Continue without it</button>
     </div>
   </div>
 </div>
